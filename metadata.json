@@ -1,0 +1,6 @@
+{
+  "name": "Rubik 3x3 Solver",
+  "description": "Online Rubik's Cube and twisty puzzle solver with an interactive 3D viewport, 2D color net, and step-by-step animated solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
