@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { ArrowRight, Download, RotateCw, Smartphone } from 'lucide-react';
+import { ArrowRight, Download, Monitor, RotateCw, Smartphone } from 'lucide-react';
 import {
   COLOR_PALETTE,
   FAMOUS_PATTERNS,
@@ -27,8 +27,14 @@ import {
 import { FAMOUS_PATTERNS_PYRAMINX } from '../cube/pyraminx';
 import { PUZZLE_LIST, PuzzleType } from '../cube/puzzleTypes';
 
-const ANDROID_APP_DOWNLOAD_URL =
-  'https://drive.usercontent.google.com/download?id=12kJ0UhaZqEk1r4mX-WQ_LzGkfb8kCd1i&export=download&authuser=0';
+export const DOWNLOAD_LINKS = {
+  android:
+    'https://drive.usercontent.google.com/download?id=12kJ0UhaZqEk1r4mX-WQ_LzGkfb8kCd1i&export=download&authuser=0',
+  windows:
+    'https://drive.google.com/file/d/1inwiBonbt77vOl7nvMKuR1O6N1KqobU_/view?usp=sharing',
+  ios:
+    'https://drive.google.com/file/d/111-GNEdU8ogWWEuLB9kafd1rg8mK4prX/view?usp=sharing',
+} as const;
 
 export interface GenericPattern {
   id: string;
@@ -403,35 +409,110 @@ export const GuideSections = memo(function GuideSections({
         </div>
       </section>
 
-      {/* Android App Download */}
-      <section id="android-app" className="scroll-mt-20">
-        <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-start gap-4 max-w-2xl">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
-              <Smartphone className="w-6 h-6 text-blue-600" />
-            </div>
-            <div>
-              <div className="text-xs font-mono font-bold text-blue-600 mb-1">
-                ANDROID APP
+      {/* App Downloads (Android, Desktop Windows .exe, iOS .ipa) */}
+      <section id="downloads" className="scroll-mt-20">
+        <div id="android-app" className="scroll-mt-20 mb-6">
+          <div className="text-xs font-mono font-bold text-blue-600 mb-1">
+            DOWNLOADS
+          </div>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            Get Rubik Solver 3D for Your Device
+          </h2>
+          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+            Download the installer package for Android, Windows Desktop, or iOS.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Android APK */}
+          <div className="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-3">
+              <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
+                <Smartphone className="w-5 h-5 text-blue-600" />
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-                Download Rubik Solver 3D for Android
-              </h2>
-              <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                Install the Android app directly to access the 3D puzzle solver on your phone or tablet.
-              </p>
+              <div>
+                <div className="text-[11px] font-mono font-bold text-blue-600">
+                  ANDROID · .APK
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mt-0.5">
+                  Android App
+                </h3>
+                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Install directly on Android phones and tablets to solve puzzles anywhere.
+                </p>
+              </div>
             </div>
+
+            <a
+              href={DOWNLOAD_LINKS.android}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-xs transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              Download .apk
+            </a>
           </div>
 
-          <a
-            href={ANDROID_APP_DOWNLOAD_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-          >
-            <Download className="w-4 h-4" />
-            Download Android App
-          </a>
+          {/* Windows Desktop EXE */}
+          <div className="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-3">
+              <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0">
+                <Monitor className="w-5 h-5 text-slate-800" />
+              </div>
+              <div>
+                <div className="text-[11px] font-mono font-bold text-slate-600">
+                  WINDOWS DESKTOP · .EXE
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mt-0.5">
+                  Desktop App (.exe)
+                </h3>
+                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Run Rubik Solver 3D as a standalone Windows desktop application.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={DOWNLOAD_LINKS.windows}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-xs transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              Download .exe
+            </a>
+          </div>
+
+          {/* iOS IPA */}
+          <div className="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-3">
+              <div className="w-11 h-11 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
+                <Smartphone className="w-5 h-5 text-sky-600" />
+              </div>
+              <div>
+                <div className="text-[11px] font-mono font-bold text-sky-600">
+                  IOS · .IPA
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mt-0.5">
+                  iOS App (.ipa)
+                </h3>
+                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Download the iOS IPA package to sideload on iPhone or iPad.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={DOWNLOAD_LINKS.ios}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-xs transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              Download .ipa
+            </a>
+          </div>
         </div>
       </section>
     </div>

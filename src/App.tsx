@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Camera,
   CheckCircle2,
+  Download,
   Eye,
   EyeOff,
   Loader2,
@@ -11,7 +12,6 @@ import {
   Paintbrush,
   RotateCcw,
   Shuffle,
-  Smartphone,
   Sparkles,
   Trash2,
   Volume2,
@@ -112,7 +112,7 @@ import { AnySticker, PUZZLE_LIST, PuzzleType } from './cube/puzzleTypes';
 import { SolutionPhase } from './cube/solutionTypes';
 import { solverClient } from './cube/solverClient';
 import { playMagneticSnapSound, unlockMagneticAudio } from './cube/speedcubeVisuals';
-import { GenericPattern, GuideSections } from './components/GuideSections';
+import { DOWNLOAD_LINKS, GenericPattern, GuideSections } from './components/GuideSections';
 import { PuzzleNet2D } from './components/PuzzleNet2D';
 import {
   CameraPreset,
@@ -918,22 +918,22 @@ export default function App() {
               Guide
             </a>
             <a
-              href="#android-app"
+              href="#downloads"
               className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
             >
-              <Smartphone className="w-4 h-4" />
-              Android App
+              <Download className="w-4 h-4" />
+              Downloads
             </a>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href="#android-app"
+              href="#downloads"
               className="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
-              aria-label="Android App"
+              aria-label="Downloads"
             >
-              <Smartphone className="w-4 h-4" />
-              <span className="hidden sm:inline">Android App</span>
+              <Download className="w-4 h-4" />
+              <span className="hidden sm:inline">Downloads</span>
             </a>
             <button
               type="button"
@@ -1425,16 +1425,31 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white mt-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <span>Rubik Solver 3D — Supports 2x2 to 7x7 Cubes, Ghost Cube, Helicopter Cube, Pyraminx &amp; Megaminx</span>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2">
             <a
-              href="https://drive.usercontent.google.com/download?id=12kJ0UhaZqEk1r4mX-WQ_LzGkfb8kCd1i&export=download&authuser=0"
+              href={DOWNLOAD_LINKS.android}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 whitespace-nowrap"
             >
-              Download Android App
+              Android (.apk)
             </a>
-            <span>Powered locally in your browser with Web Workers &amp; WebGL</span>
+            <a
+              href={DOWNLOAD_LINKS.windows}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-slate-700 hover:text-slate-900 hover:underline underline-offset-2 whitespace-nowrap"
+            >
+              Windows (.exe)
+            </a>
+            <a
+              href={DOWNLOAD_LINKS.ios}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-sky-600 hover:text-sky-700 hover:underline underline-offset-2 whitespace-nowrap"
+            >
+              iOS (.ipa)
+            </a>
           </div>
         </div>
       </footer>
